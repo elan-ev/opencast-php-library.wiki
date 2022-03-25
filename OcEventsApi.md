@@ -1,4 +1,4 @@
-This class is responsible to perform all REST API calls to the `/api/events` endpoint.
+This class contains all REST API calls to the `/api/events` endpoint.
 
 # Namespace
 It is accessible under `OpencastApi\Rest` namespace.
