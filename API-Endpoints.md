@@ -33,10 +33,10 @@ $ocEventsApi = new OcEventsApi($ocRestClient);
 * [OcAgentsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcAgentsApi)
 
 ## OcEventsApi
-This class is responsible to perform all the calls to the `/api/events` endpoint and it consists of the following functions to call:
+This class is responsible to perform all REST API calls to the `/api/events` endpoint and it consists of the following functions to consume:
 ### `getAll($params = [])` 
-Retrieves the list of events. [Help](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
-* `$params` is an optional array that could contain the following: 
+Retrieves the list of events. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
+* `$params` is an optional array that could contain the following:
 ```php
 [
      'sign' => (boolean) {Whether public distribution urls should be signed.},
@@ -51,4 +51,4 @@ Retrieves the list of events. [Help](https://docs.opencast.org/develop/developer
      'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
 ]
 ```
-* When the call is successful, `Response['body']` then should contain an array of events
+* On success, `Response['body']` then should contain an array of events
