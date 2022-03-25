@@ -86,3 +86,15 @@ Returns a single event. [More Detail](https://docs.opencast.org/develop/develope
 ]
 ```
 * Returns an array as result: `['code' => 200, 'body' => 'The event (Object)']`
+
+### `create($acls, $metadata, $processing, $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
+Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apievents)
+* `$acls` (string|array) A collection of roles with their possible action.
+* `$metadata` (string|array) Event metadata
+* `$processing` (string|array) Processing instructions task configuration
+* `$scheduling` (string|array) (optional) Scheduling information (version 1.1.0 and higher)
+* `$presenterFile` (file) (optional) Presenter movie track
+* `$presentationFile` (file) (optional) Presentation movie track
+* `$audioFile` (file) (optional) Audio track
+
+* Returns an array as result: `['code' => 201, 'body' => '{A new event is created and its identifier is returned}', 'location' => '{the url of new event'}]`
