@@ -46,7 +46,7 @@ Returns the statistical data based on the query posted. [More Detail](https://do
 * Returns an array: `['code' => 200, 'body' => '{The statistical data as JSON (array)}']`
 
 ## `getStatisticalDataCSV($data, $params = [])` 
-Retrieves statistical data in csv format.[More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#post-apistatisticsdataquery)
+Retrieves statistical data in csv format. [More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#post-apistatisticsdataquery)
 <br/>Note that limit and offset relate to the resource here, not CSV lines.
 <br/>There can be multiple lines in a CSV for a resource, e.g. an event.
 <br/>However, you cannot limit by lines, but only by e.g. events.
