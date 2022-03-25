@@ -39,3 +39,62 @@ Returns a list of workflow instances. [More Detail](https://docs.opencast.org/de
 ]
 ```
 * Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of workflow instances}']`
+
+## `get($workflowInstanceId, $withoperations = false, $withconfiguration = false)` 
+Returns a single workflow instance. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflowsworkflow_instance_id)
+* `$workflowInstanceId` (string) The workflow instance id
+* `$withoperations` (boolean) (optional) Whether the workflow operations should be included in the response (Default value=false)
+* `$withconfiguration` (boolean) (optional) Whether the workflow configuration should be included in the response (Default value=false)
+
+* Returns an array: `['code' => 200, 'body' => '{ The workflow instance}']`
+
+
+## `run($eventIdentifier, $definitionIdentifier, $configuration = [], $withoperations = false, $withconfiguration = false)` 
+Creates (runs) a workflow instance agianst an event. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#post-apiworkflows)
+* `$eventIdentifier` (string) The event identifier this workflow should run against
+* `$definitionIdentifier` (string) The identifier of the workflow definition to use
+* `$configuration` (string|array) (optional) The optional configuration for this workflow
+* `$withoperations` (boolean) (optional) Whether the workflow operations should be included in the response (Default value=false)
+* `$withconfiguration` (boolean) (optional) Whether the workflow configuration should be included in the response (Default value=false)
+
+* Returns an array: `['code' => 201, 'body' => '{A new workflow is created and its identifier as Object is returned}', 'location' => 'The url']`
+
+## `update($workflowInstanceId, $state = '', $configuration = [], $withoperations = false, $withconfiguration = false)` 
+Updates a workflow instance. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#put-apiworkflowsworkflow_instance_id)
+* `$workflowInstanceId` (string) The workflow instance id 
+* `$state` (string) (optional) The optional state transition for this workflow
+* `$configuration` (string|array) (optional) The optional configuration for this workflow
+* `$withoperations` (boolean) (optional) Whether the workflow operations should be included in the response (Default value=false)
+* `$withconfiguration` (boolean) (optional) Whether the workflow configuration should be included in the response (Default value=false)
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (updated)`
+
+## `delete($workflowInstanceId)` 
+Deletes a workflow instance. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#delete-apiworkflowsworkflow_instance_id)
+* `$workflowInstanceId` (string) The workflow instance id
+
+* Returns an array: `['code' => 204, 'reason' => 'No Content'] (deleted)`
+
+
+## `getAllDefinitions($params = [])` 
+Returns a list of workflow definitions. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflow-definitions)
+* `$params` is an optional array that could contain the following:
+```php
+[
+    'withoperations' => '{(boolean) Whether the workflow operations should be included in the response}',
+    'withconfigurationpanel' => '{(boolean) Whether the workflow configuration panel should be included in the response}',
+    'sort' => '{an assiciative array for sorting e.g. ['title' => 'DESC']}',
+    'limit' => '{the maximum number of results to return}',
+    'offset' => '{the index of the first result to return}',
+    'filter' => '{an assiciative array for filtering e.g. ['tag' => '{Workflow definitions where the tag is included}']}',
+]
+```
+* Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of workflow definitions}']`
+
+## `getDefinition($workflowDefinitionId, $withoperations = false, $withconfigurationpanel = false)` 
+Returns a single workflow definition. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflow-definitionsworkflow_definition_id)
+* `$workflowDefinitionId` (string) the identifier of the workflow definition.
+* `$withoperations` (boolean) (optional) Whether the workflow operations should be included in the response (Default value=false)
+* `$withconfigurationpanel` (boolean) (optional) Whether the workflow configuration should be included in the response (Default value=false)
+
+* Returns an array: `['code' => 200, 'body' => '{ The workflow definition is returned as JSON object}']`
