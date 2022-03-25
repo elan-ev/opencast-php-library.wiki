@@ -98,3 +98,16 @@ Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 * `$audioFile` (file) (optional) Audio track
 
 * Returns an array as result: `['code' => 201, 'body' => '{A new event is created and its identifier is returned}', 'location' => '{the url of new event'}]`
+
+### `update($eventId, $acls = '', $metadata = '', $processing = '', $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
+Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_id)
+* `$eventId` (string) (optional) the event identifier.
+* `$acls` (string|array) (optional) A collection of roles with their possible action.
+* `$metadata` (string|array) (optional) Event metadata
+* `$processing` (string|array) (optional) Processing instructions task configuration
+* `$scheduling` (string|array) (optional) Scheduling information (version 1.1.0 and higher)
+* `$presenterFile` (file) (optional) Presenter movie track
+* `$presentationFile` (file) (optional) Presentation movie track
+* `$audioFile` (file) (optional) Audio track
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] {The event has been updated}`
