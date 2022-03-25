@@ -101,7 +101,7 @@ Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 
 ### `update($eventId, $acls = '', $metadata = '', $processing = '', $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
 Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_id)
-* `$eventId` (string) (optional) the event identifier.
+* `$eventId` (string) the event identifier.
 * `$acls` (string|array) (optional) A collection of roles with their possible action.
 * `$metadata` (string|array) (optional) Event metadata
 * `$processing` (string|array) (optional) Processing instructions task configuration
@@ -115,6 +115,30 @@ Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 
 ### `delete($eventId)`
 Retracts possible publications and deletes an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_id)
-* `$eventId` (string) (optional) the event identifier.
+* `$eventId` (string) the event identifier.
 
 * Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The event has been deleted)`
+
+
+### `getAcl($eventId)`
+Returns an event's access policy. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idacl)
+* `$eventId` (string) the event identifier.
+
+* Returns an array as result: `['code' => 200, 'body' => '{The access control list for the specified event (Object)}']`
+
+
+### `updateAcl($eventId, $acl)`
+Returns an event's access policy. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idacl)
+* `$eventId` (string) the event identifier.
+* `$acl` (string|array) Access policy.
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
+
+
+### `addSinlgeAcl($eventId, $action, $role)`
+Grants permission to execute action on the specified event to any user with role role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_idaclaction)
+* `$eventId` (string) the event identifier.
+* `$action` (string) The action that is allowed to be executed.
+* `$role` (string) The role that is granted permission.
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been created in the access control list of the specified event)`
