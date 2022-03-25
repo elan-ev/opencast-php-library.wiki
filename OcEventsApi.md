@@ -124,6 +124,12 @@ Returns an event's access policy. [More Detail](https://docs.opencast.org/develo
 * Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
 
 
+## `emptyAcl($eventId)`
+Removes all ACLs for the event. Basically it is an `updateAcl` call but with an empty acl list array [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idacl)
+* `$eventId` (string) the event identifier.
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
+
 ## `addSinlgeAcl($eventId, $action, $role)`
 Grants permission to execute action on the specified event to any user with role role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_idaclaction)
 * `$eventId` (string) the event identifier.
@@ -131,3 +137,11 @@ Grants permission to execute action on the specified event to any user with role
 * `$role` (string) The role that is granted permission.
 
 * Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been created in the access control list of the specified event)`
+
+## `deleteSingleAcl($eventId, $action, $role)`
+Revokes permission to execute action on the specified event from any user with specified role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_idaclactionrole)
+* `$eventId` (string) the event identifier.
+* `$action` (string) The action that is no longer allowed to be executed.
+* `$role` (string) The role that is no longer granted permission.
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been revoked from the access control list of the specified event)`
