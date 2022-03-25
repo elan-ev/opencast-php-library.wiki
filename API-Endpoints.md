@@ -111,3 +111,10 @@ Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 * `$audioFile` (file) (optional) Audio track
 
 * Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] {The event has been updated}`
+
+
+### `delete($eventId)`
+Retracts possible publications and deletes an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_id)
+* `$eventId` (string) (optional) the event identifier.
+
+* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The event has been deleted)`
