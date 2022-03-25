@@ -24,3 +24,18 @@ $ocWorkflowsApi = new OcWorkflowsApi($ocRestClient);
 ```
 # Functions
 Consumable functions are listed below:
+
+## `getAll($params = [])` 
+Returns a list of workflow instances. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflows)
+* `$params` is an optional array that could contain the following:
+```php
+[
+    'withoperations' => '{Whether the workflow operations should be included in the response}',
+    'withconfiguration' => '{Whether the workflow configuration should be included in the response}',
+    'sort' => '{an assiciative array for sorting e.g. ['event_identifier' => 'DESC']}',
+    'limit' => '{the maximum number of results to return}',
+    'offset' => '{the index of the first result to return}',
+    'filter' => '{an assiciative array for filtering e.g. ['state' => '{Workflow instances that are in this state}']}',
+]
+```
+* Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of workflow instances}']`
