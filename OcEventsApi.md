@@ -145,3 +145,26 @@ Revokes permission to execute action on the specified event from any user with s
 * `$role` (string) The role that is no longer granted permission.
 
 * Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been revoked from the access control list of the specified event)`
+
+
+## `getMedia($eventId)`
+Returns the complete set of media tracks. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idmedia)
+* `$eventId` (string) the event identifier.
+
+* Returns an array as result: `['code' => 200, 'body' => '{The list of media tracks is returned}']`
+
+
+## `getMetadata($eventId, $type = '')`
+Returns the event's metadata (if type is defined of the specified type). [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idmetadata)
+* `$eventId` (string) the event identifier.
+* `$type` (string) (optional) The type of metadata to get.
+
+* Returns an array as result: `['code' => 200, 'body' => '{The metadata collection (array)}']`
+
+## `updateMetadata($eventId, $type, $metadata)`
+Update the metadata with the matching type of the specified event.. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idmetadata)
+* `$eventId` (string) the event identifier.
+* `$type` (string) The type of metadata to update.
+* `$metadata` (string|array) Event metadata.
+
+* Returns an array as result: `['code' => 200, 'reason' => 'OK'] (The metadata of the given namespace has been updated)`
