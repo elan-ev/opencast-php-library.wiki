@@ -34,7 +34,7 @@ $ocEventsApi = new OcEventsApi($ocRestClient);
 ## OcEventsApi
 This class is responsible to perform all REST API calls to the `/api/events` endpoint and it consists of the following functions to consume:
 ### `getAll($params = [])` 
-Retrieves the list of events. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
+Returns the list of events. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
 * `$params` is an optional array that could contain the following:
 ```php
 [
@@ -53,7 +53,7 @@ Retrieves the list of events. [More Detail](https://docs.opencast.org/develop/de
 * Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events is returned.']`
 
 ### `getBySeries($seriesId, $params = [])` 
-Retrieves a list of events for specified series. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
+Returns a list of events for specified series. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
 * `$seriesId` the identifier for a series
 * `$params` is an optional array that could contain the following:
 ```php
@@ -71,3 +71,18 @@ Retrieves a list of events for specified series. [More Detail](https://docs.open
 ]
 ```
 * Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events in a series is returned.']`
+
+### `get($eventId, $params = [])`
+Returns a single event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_id)
+* `$eventId` the identifier of the event.
+* `$params` is an optional array that could contain the following:
+```php
+[
+    'sign' => (boolean) {Whether public distribution urls should be signed.},
+    'withacl' => (boolean) {Whether the acl metadata should be included in the response.},
+    'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
+    'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
+    'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.}
+]
+```
+* Returns an array as result: `['code' => 200, 'body' => 'The event (Object)']`
