@@ -1,4 +1,4 @@
-This class performs all REST API calls to the `/api/groups` endpoint.
+This class contains all REST API calls to the `/api/groups` endpoint.
 
 # Namespace
 It is accessible under `OpencastApi\Rest` namespace.
