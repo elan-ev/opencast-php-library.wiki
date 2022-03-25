@@ -39,7 +39,7 @@ Returns the list of events. [More Detail](https://docs.opencast.org/develop/deve
      'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
 ]
 ```
-* Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events is returned.']`
+* Returns an array: `['code' => 200, 'body' => 'A (potentially empty) array list of events is returned.']`
 
 ## `getBySeries($seriesId, $params = [])` 
 Returns a list of events for specified series. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
@@ -59,7 +59,7 @@ Returns a list of events for specified series. [More Detail](https://docs.openca
      'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
 ]
 ```
-* Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events in a series is returned.']`
+* Returns an array: `['code' => 200, 'body' => 'A (potentially empty) array list of events in a series is returned.']`
 
 ## `get($eventId, $params = [])`
 Returns a single event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_id)
@@ -74,7 +74,7 @@ Returns a single event. [More Detail](https://docs.opencast.org/develop/develope
     'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.}
 ]
 ```
-* Returns an array as result: `['code' => 200, 'body' => 'The event (Object)']`
+* Returns an array: `['code' => 200, 'body' => 'The event (Object)']`
 
 ## `create($acls, $metadata, $processing, $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
 Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apievents)
@@ -86,7 +86,7 @@ Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 * `$presentationFile` (file) (optional) Presentation movie track
 * `$audioFile` (file) (optional) Audio track
 
-* Returns an array as result: `['code' => 201, 'body' => '{A new event is created and its identifier is returned}', 'location' => '{the url of new event'}]`
+* Returns an array: `['code' => 201, 'body' => '{A new event is created and its identifier is returned}', 'location' => '{the url of new event'}]`
 
 ## `update($eventId, $acls = '', $metadata = '', $processing = '', $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
 Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_id)
@@ -99,21 +99,21 @@ Updates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 * `$presentationFile` (file) (optional) Presentation movie track
 * `$audioFile` (file) (optional) Audio track
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] {The event has been updated}`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] {The event has been updated}`
 
 
 ## `delete($eventId)`
 Retracts possible publications and deletes an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_id)
 * `$eventId` (string) the event identifier.
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The event has been deleted)`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The event has been deleted)`
 
 
 ## `getAcl($eventId)`
 Returns an event's access policy. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idacl)
 * `$eventId` (string) the event identifier.
 
-* Returns an array as result: `['code' => 200, 'body' => '{The access control list for the specified event (Object)}']`
+* Returns an array: `['code' => 200, 'body' => '{The access control list for the specified event (Object)}']`
 
 
 ## `updateAcl($eventId, $acl)`
@@ -121,14 +121,14 @@ Returns an event's access policy. [More Detail](https://docs.opencast.org/develo
 * `$eventId` (string) the event identifier.
 * `$acl` (string|array) Access policy.
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
 
 
 ## `emptyAcl($eventId)`
 Removes all ACLs for the event. Basically it is an `updateAcl` call but with an empty acl list array [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idacl)
 * `$eventId` (string) the event identifier.
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
 
 ## `addSinlgeAcl($eventId, $action, $role)`
 Grants permission to execute action on the specified event to any user with role role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_idaclaction)
@@ -136,7 +136,7 @@ Grants permission to execute action on the specified event to any user with role
 * `$action` (string) The action that is allowed to be executed.
 * `$role` (string) The role that is granted permission.
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been created in the access control list of the specified event)`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been created in the access control list of the specified event)`
 
 ## `deleteSingleAcl($eventId, $action, $role)`
 Revokes permission to execute action on the specified event from any user with specified role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_idaclactionrole)
@@ -144,14 +144,14 @@ Revokes permission to execute action on the specified event from any user with s
 * `$action` (string) The action that is no longer allowed to be executed.
 * `$role` (string) The role that is no longer granted permission.
 
-* Returns an array as result: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been revoked from the access control list of the specified event)`
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The permission has been revoked from the access control list of the specified event)`
 
 
 ## `getMedia($eventId)`
 Returns the complete set of media tracks. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idmedia)
 * `$eventId` (string) the event identifier.
 
-* Returns an array as result: `['code' => 200, 'body' => '{The list of media tracks is returned}']`
+* Returns an array: `['code' => 200, 'body' => '{The list of media tracks is returned}']`
 
 
 ## `getMetadata($eventId, $type = '')`
@@ -159,12 +159,49 @@ Returns the event's metadata (if type is defined of the specified type). [More D
 * `$eventId` (string) the event identifier.
 * `$type` (string) (optional) The type of metadata to get.
 
-* Returns an array as result: `['code' => 200, 'body' => '{The metadata collection (array)}']`
+* Returns an array: `['code' => 200, 'body' => '{The metadata collection (array)}']`
 
 ## `updateMetadata($eventId, $type, $metadata)`
-Update the metadata with the matching type of the specified event.. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idmetadata)
+Update the metadata with the matching type of the specified event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idmetadata)
 * `$eventId` (string) the event identifier.
 * `$type` (string) The type of metadata to update.
 * `$metadata` (string|array) Event metadata.
 
-* Returns an array as result: `['code' => 200, 'reason' => 'OK'] (The metadata of the given namespace has been updated)`
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (The metadata of the given namespace has been updated)`
+
+
+## `deleteMetadata($eventId, $type)`
+Delete the metadata namespace catalog of the specified event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#delete-apieventsevent_idmetadata)
+* `$eventId` (string) the event identifier.
+* `$type` (string) The type of metadata to delete.
+
+* Returns an array: `['code' => 204, 'reason' => 'No Content'] (The metadata of the given namespace has been delete)`
+
+## `getPublications($eventId, $sign = false)`
+Returns an event's list of publications. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idpublications)
+* `$eventId` (string) the event identifier.
+* `$sign` (boolean) (optional) Whether publication urls (version 1.7.0 or higher) and distribution urls should be pre-signed.
+
+* Returns an array: `['code' => 200, 'body' => '{The list of publications}']`
+
+## `getSinglePublication($eventId, $publicationId ,$sign = false)`
+Returns a single publication. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idpublicationspublication_id)
+* `$eventId` (string) the event identifier.
+* `$publicationId` (string) the publication id.
+* `$sign` (boolean) (optional) Whether publication urls (version 1.7.0 or higher) and distribution urls should be pre-signed.
+
+* Returns an array: `['code' => 200, 'body' => '{The track details}']`
+
+## `getScheduling($eventId)`
+Returns an event's scheduling information. (Available since API version 1.1.0) [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idscheduling)
+* `$eventId` (string) the event identifier.
+
+* Returns an array: `['code' => 200, 'body' => '{The scheduling information for the specified event}']`
+
+## `updateScheduling($eventId, $scheduling, $allowConflict = false)`
+Update the scheduling information of the event. (Available since API version 1.1.0) [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#put-apieventsevent_idscheduling)
+* `$eventId` (string) the event identifier.
+* `$scheduling` (string|array) The scheduling information.
+* `$allowConflict` (boolean) (optional) Allow conflicts when updating scheduling.
+
+* Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The scheduling information for the specified event is updated)`
