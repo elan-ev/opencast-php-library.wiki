@@ -52,3 +52,23 @@ Retrieves the list of events. [More Detail](https://docs.opencast.org/develop/de
 ]
 ```
 * On success, `Response['body']` then should contain an array of events
+
+### `getBySeries($seriesId, $params = [])` 
+Retrieves a list of events for specified series. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
+* `$seriesId` the identifier for a series
+* `$params` is an optional array that could contain the following:
+```php
+[
+     'sign' => (boolean) {Whether public distribution urls should be signed.},
+     'withacl' => (boolean) {Whether the acl metadata should be included in the response.},
+     'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
+     'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
+     'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.},
+     'onlyWithWriteAccess' => (boolean) {Whether only to get the events to which we have write access.},
+     'sort' => (array) {an assiciative array for sorting e.g. ['title' => 'DESC']},
+     'limit' => (int) {the maximum number of results to return},
+     'offset' => (int) {the index of the first result to return},
+     'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
+]
+```
+* On success, `Response['body']` then should contain an array of events for that series
