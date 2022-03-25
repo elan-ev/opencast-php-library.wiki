@@ -20,7 +20,7 @@ $ocEventsApi = new OcEventsApi($ocRestClient);
 ...
 ```
 # Functions
-Consumable functions liested below:
+Consumable functions are liested below:
 
 ### `getAll($params = [])` 
 Returns the list of events. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
