@@ -2,8 +2,8 @@
 This page contains all class definitions related to API Endpoint knows as `/api/*`.
 All classes under this endpoint are named using [class naming convention](https://github.com/elan-ev/opencast-php-library#classes), it means that the class name must consist of `Oc[endpoit name]Api` with `Api` at the end to define its category!
 
-# Namespace:
-`namespace OpencastApi\Rest;`
+# Namespace
+All Endpoint are accessible under `OpencastApi\Rest` namespace.
 
 # How to access
 1. In `OpencastApi\OpenCast` as its property:
@@ -23,11 +23,32 @@ $ocEventsApi = new OcEventsApi($ocRestClient);
 ```
 
 # Table of content
-* [`OcEventsApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcEventsApi)
-* [`OcSeriesApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcSeriesApi)
-* [`OcWorkflowsApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcWorkflowsApi)
-* [`OcGroupsApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcGroupsApi)
-* [`OcStatisticsApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcStatisticsApi)
-* [`OcSecurityApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcSecurityApi)
-* [`OcBaseApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcBaseApi)
-* [`OcAgentsApi`](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcAgentsApi)
+* [OcEventsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcEventsApi)
+* [OcSeriesApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcSeriesApi)
+* [OcWorkflowsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcWorkflowsApi)
+* [OcGroupsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcGroupsApi)
+* [OcStatisticsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcStatisticsApi)
+* [OcSecurityApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcSecurityApi)
+* [OcBaseApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcBaseApi)
+* [OcAgentsApi](https://github.com/elan-ev/opencast-php-library/wiki/API-Endpoints#OcAgentsApi)
+
+## OcEventsApi
+This class is responsible to perform all the calls to the `/api/events` endpoint and it consists of the following functions to call:
+### `getAll($params = [])` 
+Retrieves the list of events. [Help](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
+* `$params` is an optional array that could contain the following: 
+```php
+[
+     'sign' => (boolean) {Whether public distribution urls should be signed.},
+     'withacl' => (boolean) {Whether the acl metadata should be included in the response.},
+     'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
+     'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
+     'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.},
+     'onlyWithWriteAccess' => (boolean) {Whether only to get the events to which we have write access.},
+     'sort' => (array) {an assiciative array for sorting e.g. ['title' => 'DESC']},
+     'limit' => (int) {the maximum number of results to return},
+     'offset' => (int) {the index of the first result to return},
+     'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
+]
+```
+* When the call is successful, `Response['body']` then should contain an array of events
