@@ -3,6 +3,9 @@ This class contains all REST API calls to the `/api/statistics` endpoint.
 # Namespace
 It is accessible under `OpencastApi\Rest` namespace.
 
+# Version
+This endpoint is available for API Version **1.3.0 or greater**, therefore, it throws an Exception upon direct class instantiation, or it won't be defined as property in `OpencastApi\OpenCast` class when api version is incompatible!
+
 # How to use
 1. In `OpencastApi\OpenCast` as its property with [OpenCast properties naming convention](https://github.com/elan-ev/opencast-php-library#opencast-class-properties):
 ```php
