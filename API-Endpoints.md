@@ -5,8 +5,8 @@ All classes under this endpoint are named using [class naming convention](https:
 # Namespace
 All Endpoint are accessible under `OpencastApi\Rest` namespace.
 
-# How to access
-1. In `OpencastApi\OpenCast` as its property:
+# How to use
+1. In `OpencastApi\OpenCast` as its property with [OpenCast properties naming convention](https://github.com/elan-ev/opencast-php-library#opencast-class-properties):
 ```php
 use OpencastApi\OpenCast;
 $opencastApi = new OpenCast($config);
@@ -51,7 +51,7 @@ Retrieves the list of events. [More Detail](https://docs.opencast.org/develop/de
      'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
 ]
 ```
-* On success, `Response['body']` then should contain an array of events
+* Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events is returned.']`
 
 ### `getBySeries($seriesId, $params = [])` 
 Retrieves a list of events for specified series. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apievents)
@@ -71,4 +71,4 @@ Retrieves a list of events for specified series. [More Detail](https://docs.open
      'filter' => (array) {an assiciative array for filtering e.g. ['is_part_of' => '{series id}']},
 ]
 ```
-* On success, `Response['body']` then should contain an array of events for that series
+* Returns an array as result: `['code' => 200, 'body' => 'A (potentially empty) array list of events in a series is returned.']`
