@@ -17,7 +17,7 @@ $ocStatisticsApi = $opencastApi->statisticsApi;
 2. Direct instantiation:
 ```php
 use OpencastApi\Rest\OcRestClient;
-use OpencastApi\Rest\OcGroupsApi;
+use OpencastApi\Rest\OcStatisticsApi;
 $ocRestClient = new OcRestClient($config);
 $ocStatisticsApi = new OcStatisticsApi($ocRestClient);
 ...
@@ -25,62 +25,39 @@ $ocStatisticsApi = new OcStatisticsApi($ocRestClient);
 # Functions
 Consumable functions are listed below:
 
-## `getAll($params = [])` 
-Returns a list of workflow instances. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflows)
+## `getAllProviders($filter = [], $withparameters = false)` 
+Returns a list of statistics providers. Currently, only the "timeseries" type is supported! [More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#get-apistatisticsproviders)
+* `$filter` (array) (optional) an assiciative array for filtering e.g. ['resourceType' => '{resource type}']
+* `$withparameters` (boolean) (optional) Whether support parameters should be included in the response
+
+* Returns an array: `['code' => 200, 'body' => '{the requested statistics providers as JSON (array) }']`
+
+## `getProvider($providerId, $withparameters = false)` 
+Returns a statistics provider. [More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#get-apistatisticsprovidersproviderid)
+* `$providerId` (string) The identifier of the statistics provider
+* `$withparameters` (boolean) (optional) Whether support parameters should be included in the response
+
+* Returns an array: `['code' => 200, 'body' => '{The requested statistics provider}']`
+
+## `getStatisticalData($data)` 
+Returns the statistical data based on the query posted. [More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#post-apistatisticsdataquery)
+* `$data` (array) A JSON array describing the queries to be executed.
+
+* Returns an array: `['code' => 200, 'body' => '{The statistical data as JSON (array)}']`
+
+## `getStatisticalDataCSV($data, $params = [])` 
+Retrieves statistical data in csv format.[More Detail](https://docs.opencast.org/develop/developer/#api/statistics-api/#post-apistatisticsdataquery)
+<br/>Note that limit and offset relate to the resource here, not CSV lines.
+<br/>There can be multiple lines in a CSV for a resource, e.g. an event.
+<br/>However, you cannot limit by lines, but only by e.g. events.
+* `$data` (array) A JSON array describing the statistics queries to request.
 * `$params` is an optional array that could contain the following:
 ```php
 [
-    'sort' => (array) {an assiciative array for sorting e.g. ['name' => 'DESC', 'description' => '', 'role' => '']},
     'limit' => (int) {the maximum number of results to return},
     'offset' => (int) {the index of the first result to return},
-    'filter' => (array) {an assiciative array for filtering e.g. ['name' => '{Groups where the name specified in the metadata field match}']},
+    'filter' => (array) {an assiciative array for filtering. All standard dublin core meta data fields are filterable.},
 ]
 ```
-* Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of groups}']`
 
-
-## `get($groupId)` 
-Returns a single group. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#get-apigroups)
-* `$groupId` (string) the identifier of the group.
-
-* Returns an array: `['code' => 200, 'body' => '{The group}']`
-
-
-## `create($name, $description = '', $roles = [], $members = [])` 
-Creates a group. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#post-apigroups)
-* `$name` (string) Group Name
-* `$description` (string) (optional) Group Description
-* `$roles` (array) (optional) list of roles
-* `$members` (array) (optional) list of members
-
-* Returns an array: `['code' => 201, 'reason' => 'CREATED'] (A new group is created)`
-
-## `update($groupId, $name = '', $description = '', $roles = [], $members = [])` 
-Updates a group. If any of form parameters are ommited, the respective fields of the group will not be changed. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#put-apigroupsgroup_id)
-* `$groupId` (string) group id
-* `$name` (string) (optional) Group Name
-* `$description` (string) (optional) Group Description
-* `$roles` (array) (optional) list of roles
-* `$members` (array) (optional) list of members
-
-* Returns an array: `['code' => 201, 'reason' => 'CREATED'] (The group has been updated)`
-
-## `delete($groupId)` 
-Deletes a group. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#delete-apigroupsgroup_id)
-* `$groupId` (string) group id
-
-* Returns an array: `['code' => 204, 'reason' => 'No Content'] (The group has been deleted)`
-
-## `addMember($groupId, $member)` 
-Adds a member to a group. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#post-apigroupsgroup_idmembers)
-* `$groupId` (string) group id
-* `$member` (string) The username of the member to be added
-
-* Returns an array: `['code' => 204, 'reason' => 'No Content'] (The member has been added)`
-
-## `deleteMember($groupId, $memberId)` 
-Removes a member from a group. [More Detail](https://docs.opencast.org/develop/developer/#api/groups-api/#delete-apigroupsgroup_idmembersmember_id)
-* `$groupId` (string) group id
-* `$memberId` (string) member id
-
-* Returns an array: `['code' => 204, 'reason' => 'No Content'] (The member has been removed)`
+* Returns an array: `['code' => 200, 'body' => '{The requested statistics csv export}']`
