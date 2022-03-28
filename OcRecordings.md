@@ -181,3 +181,57 @@ Creates new event with specified parameters. [More Detail](https://develop.openc
 * `$source` (string) (optional) The scheduling source of the event.
 
 * Returns an array: `['code' => 201, 'reason' => 'Created'] (Event is successfully created)`
+
+## `prolongCaptureAgent($agentId)`
+Prolong an immediate capture. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#prolongcapture-4)
+* `$agentId` (string) The agent identifier.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (OK if event were successfully prolonged)`
+
+## `removeOldScheduledRecordings($buffer)`
+This will find and remove any scheduled events before the buffer time to keep performance in the scheduler optimum. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#removeOldScheduledRecordings-5)
+* `$buffer` (int) The amount of seconds before now that a capture has to have stopped capturing. It must be 0 or greater.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (Removed old scheduled recordings)`
+
+## `removeRecording($recordingId)`
+Remove record of a given recording. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#removeRecording-6)
+* `$recordingId` (string) The ID of a given recording.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] ({recordingId} removed)`
+
+
+## `startCapture($agentId, $workflowDefinitionId = '')`
+Create an immediate event. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#startcapture-7)
+* `$agentId` (string) The agent identifier.
+* `$workflowDefinitionId` (string) (optional) The workflow definition id to use.
+
+* Returns an array: `['code' => 201, 'reason' => 'CREATED'] (If events were successfully generated, status CREATED is returned)`
+
+
+## `stopCapture($agentId)`
+Stops an immediate capture. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#stopcapture-8)
+* `$agentId` (string) The agent identifier.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (OK if event were successfully stopped)`
+
+## `updateRecording($eventId, $start = 0, $end = 0, $agent = '', $users = '', $mediaPackage = '', $wfproperties = '', $agentparameters = '')`
+Updates specified event. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#updaterecordings-9)
+* `$eventId` (string) ID of event to be updated.
+* `$start` (int) (optional) Updated start date for event (Default value=0)
+* `$end` (int) (optional) Updated end date for event (Default value=0)
+* `$agent` (string) (optional) Updated agent for event.
+* `$users` (string|array) (optional) Updated comma separated or an array list of user ids (speakers/lecturers) for the event.
+* `$mediaPackage` (string) (optional) Updated media package for event.
+* `$wfproperties` (string|array) (optional) Workflow configuration properties.
+* `$agentparameters` (string|array) (optional) Updated Capture Agent properties.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] (Status OK is returned if event was successfully updated, NOT FOUND if specified event does not exist or BAD REQUEST if data is missing or invalid)`
+
+
+## `updateRecordingState($recordingId, $state)`
+Set the status of a given recording, registering it if it is new. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#updateRecordingState-10)
+* `$recordingId` (string) The ID of a given recording.
+* `$state` (string) The state of the recording. Possible values: unknown, capturing, capture_finished, capture_error, manifest, manifest_error, manifest_finished, compressing, compressing_error, uploading, upload_finished, upload_error.
+
+* Returns an array: `['code' => 200, 'reason' => 'OK'] ({recordingId} set to {state})`
