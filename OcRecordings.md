@@ -153,8 +153,31 @@ Removes scheduled event with specified ID. [More Detail](https://develop.opencas
 
 * Returns an array: `['code' => 200, 'reason' => 'OK'] (Event was successfully removed)`
 
-## `deleteRecording($eventId)`
-Removes scheduled event with specified ID. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#deleterecordings-1)
-* `$eventId` (string) Event ID.
+## `createRecording($start, $end, $agent, $mediaPackage, $users = '', $wfproperties = '', $agentparameters = '', $source = '')`
+Creates new event with specified parameters. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#newrecording-2)
+* `$start` (int) The start date of the event in milliseconds from 1970-01-01T00:00:00Z.
+* `$end` (int) The end date of the event in milliseconds from 1970-01-01T00:00:00Z.
+* `$agent` (string) The agent of the event.
+* `$mediaPackage` (string) The media package of the event.
+* `$users` (string|array) (optional) Comma separated string or array list of user ids (speakers/lecturers) for the event.
+* `$wfproperties` (string|array) (optional) Workflow configuration keys for the event. Each key will be prefixed by 'org.opencastproject.workflow.config.' and added to the capture agent parameters.
+* `$agentparameters` (string|array) (optional) The capture agent properties for the event.
+* `$source` (string) (optional) The scheduling source of the event.
 
-* Returns an array: `['code' => 200, 'reason' => 'OK'] (Event was successfully removed)`
+* Returns an array: `['code' => 201, 'reason' => 'Created'] (Event is successfully created)`
+
+## `createRecordingsMulti($rrule, $start, $end, $duration, $tz, $agent, $templateMp, $users = '', $wfproperties = '', $agentparameters = '', $source = '')`
+Creates new event with specified parameters. [More Detail](https://develop.opencast.org/docs.html?path=/recordings#newrecordings-3)
+* `$rrule` (string) The recurrence rule for the events.
+* `$start` (int) The start date of the event in milliseconds from 1970-01-01T00:00:00Z.
+* `$end` (int) The end date of the event in milliseconds from 1970-01-01T00:00:00Z.
+* `$duration` (int) The duration of the events in milliseconds.
+* `$tz` (string) The timezone of the events.
+* `$agent` (string) The agent of the event.
+* `$templateMp` (string) The template mediapackage for the events.
+* `$users` (string|array) (optional) Comma separated string or array list of user ids (speakers/lecturers) for the event.
+* `$wfproperties` (string|array) (optional) Workflow configuration keys for the event. Each key will be prefixed by 'org.opencastproject.workflow.config.' and added to the capture agent parameters.
+* `$agentparameters` (string|array) (optional) The capture agent properties for the event.
+* `$source` (string) (optional) The scheduling source of the event.
+
+* Returns an array: `['code' => 201, 'reason' => 'Created'] (Event is successfully created)`
