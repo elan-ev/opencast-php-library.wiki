@@ -36,7 +36,7 @@ $ocSearch = new OcSearch($ocRestClient);
 Consumable functions are liested below:
 
 ## `getEpisodes($params = [], $format = '')`
-Search for episodes matching the query parameters as object (JSON) by default or XML (text) on demand. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/search#episodes-1)
+Search for episodes matching the query parameters as object (JSON) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/search#episodes-1)
 * `$params` is an optional array that could contain the following:
 ```php
 [
@@ -56,7 +56,7 @@ Search for episodes matching the query parameters as object (JSON) by default or
 * Returns an array: `['code' => 200, 'body' => '{The search results, formatted as xml or json}']`
 
 ## `getLucene($params = [], $format = '')`
-Search a lucene query as object (JSON) by default or XML (text) on demand. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/search#lucene-2)
+Search a lucene query as object (JSON) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/search#lucene-2)
 * `$params` is an optional array that could contain the following:
 ```php
 [
@@ -74,7 +74,7 @@ Search a lucene query as object (JSON) by default or XML (text) on demand. [More
 * Returns an array: `['code' => 200, 'body' => '{The search results, formatted as xml or json}']`
 
 ## `getSeries($params = [], $format = '')`
-Search for series matching the query parameters and returns JSON (object) by default or XML (text) on demand. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/search#series-3)
+Search for series matching the query parameters and returns JSON (object) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/search#series-3)
 * `$params` is an optional array that could contain the following:
 ```php
 [
