@@ -22,11 +22,6 @@ $ocServices = new OcServices($ocRestClient);
 # Functions
 Consumable functions are liested below:
 
-## `createMediaPackage()`
-Create an empty media package. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#createMediaPackage-1)
-
-* Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
-
 ## `getServiceJSON($serviceType, $host = '', $format = '')`
 Returns a service registraton or list of available service registrations as object (JSON) by default or XML (text) on demand. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/services#servicesasjson-18)
 * `$serviceType` (string) The service type identifier.
