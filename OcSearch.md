@@ -12,7 +12,7 @@ $opencastApi = new OpenCast($config);
 $ocSearch = $opencastApi->search;
 ...
 ```
-**EXTRA**: If you are using a dual node Opencast (one for admin commands and another one for engage node including presentation/search), you might have to pass an extra parameter called `$engageConfig` to the `OpencastApi\OpenCast` when creating the instance like following:
+**EXTRA**: If you are using a dual node Opencast (one for admin and the other one for engage node including presentation/search), you might have to pass an extra parameter called `$engageConfig` to the `OpencastApi\OpenCast` when creating the instance like following:
 ```php
 use OpencastApi\OpenCast;
 // Dual node Opencast
