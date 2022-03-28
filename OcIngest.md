@@ -23,12 +23,12 @@ $ocIngest = new OcIngest($ocRestClient);
 Consumable functions are liested below:
 
 ## `createMediaPackage()`
-Create an empty media package. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#createMediaPackage-1)
+Create an empty media package. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#createMediaPackage-1)
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
 
 ## `addCatalog($mediaPackage, $flavor, $file)`
-Add a metadata catalog to a given media package using an input stream. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addCatalogInputStream-3)
+Add a metadata catalog to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addCatalogInputStream-3)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of media catalog.
 * `$file` (object) The metadata catalog file.
@@ -37,7 +37,7 @@ Add a metadata catalog to a given media package using an input stream. [More Det
 
 
 ## `addCatalogUrl($mediaPackage, $flavor, $url)`
-Add a metadata catalog to a given media package using an URL. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addCatalogURL-4)
+Add a metadata catalog to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addCatalogURL-4)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of media catalog.
 * `$url` (string) The location of the catalog.
@@ -46,7 +46,7 @@ Add a metadata catalog to a given media package using an URL. [More Detail](http
 
 
 ## `addDCCatalog($mediaPackage, $dublinCore, $flavor = '')`
-Add a dublincore episode catalog to a given media package. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addDCCatalog-5)
+Add a dublincore episode catalog to a given media package. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addDCCatalog-5)
 * `$mediaPackage` (string) The media package.
 * `$dublinCore` (string) DublinCore catalog.
 * `$flavor` (string) (optional) DublinCore Flavor (Default value=dublincore/episode)
@@ -54,7 +54,7 @@ Add a dublincore episode catalog to a given media package. [More Detail](https:/
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ## `addAttachment($mediaPackage, $flavor, $file)`
-Add an attachment to a given media package using an input stream. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addAttachmentInputStream-1)
+Add an attachment to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addAttachmentInputStream-1)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of attachment.
 * `$file` (object) The attachment file.
@@ -62,7 +62,7 @@ Add an attachment to a given media package using an input stream. [More Detail](
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ## `addAttachmentUrl($mediaPackage, $flavor, $url)`
-Add an attachment to a given media package using an URL. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addAttachmentURL-2)
+Add an attachment to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addAttachmentURL-2)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of attachment.
 * `$url` (string) The location of the attachment.
@@ -70,7 +70,7 @@ Add an attachment to a given media package using an URL. [More Detail](https://m
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ### `addMediaPackage($flavor = 'presenter/source', $file = null, $params = [], $wdID = '')` 
-Create and ingest media package from media tracks with additional Dublin Core metadata. It is mandatory to set a title for the recording. This can be done with the 'title' form field or by supplying a DC catalog with a title included.  [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addMediaPackage-6)
+Create and ingest media package from media tracks with additional Dublin Core metadata. It is mandatory to set a title for the recording. This can be done with the 'title' form field or by supplying a DC catalog with a title included.  [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addMediaPackage-6)
 * `$flavor` (string) (optional) The kind of media track. This has to be specified prior to each media track (default: "presenter/source").
 * `$file` (string) (partially optional) media track file, could be null if mediaUri in $params is defined.
 * `$params` is an optional array that could contain the following:
@@ -119,7 +119,7 @@ Create and ingest media package from media tracks with additional Dublin Core me
 * Returns an array: `['code' => 200, 'body' => '{Ingest successful. Returns workflow instance as XML (text)']`
 
 ## `addZippedMediaPackage($zipFile, $workflowDefinitionId, $workflowInstanceId = '')`
-Create media package from a compressed file containing a manifest.xml document and all media tracks, metadata catalogs and attachments. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addZippedMediaPackage-12)
+Create media package from a compressed file containing a manifest.xml document and all media tracks, metadata catalogs and attachments. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addZippedMediaPackage-12)
 * `$zipFile` (object) The compressed (application/zip) media package file.
 * `$workflowDefinitionId` (string) Workflow definition id.
 * `$workflowInstanceId` (string) (optional) The workflow instance ID to associate with this zipped mediapackage.
@@ -128,19 +128,19 @@ Create media package from a compressed file containing a manifest.xml document a
 
 
 ## `createMediaPackageWithID($id)`
-Create an empty media package with ID. Overrides Existing Mediapackage. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#createMediaPackageWithID-14)
+Create an empty media package with ID. Overrides Existing Mediapackage. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#createMediaPackageWithID-14)
 * `$id` (string) The Id for the new Mediapackage.
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
 
 ## `discardMediaPackage($mediaPackage)`
-Discard a media package. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#discardMediaPackage-15)
+Discard a media package. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#discardMediaPackage-15)
 * `$mediaPackage` (string) Given media package to be destroyed.
 
 * Returns an array: `['code' => 200, 'reason' => 'OK']`
 
 ## `addPartialTrack($mediaPackage, $flavor, $startTime = 0, $file)`
-Add a partial media track to a given media package using an input stream. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addPartialTrackInputStream-8)
+Add a partial media track to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addPartialTrackInputStream-8)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
 * `$startTime` (int) The start time in milliseconds.
@@ -150,7 +150,7 @@ Add a partial media track to a given media package using an input stream. [More 
 
 
 ## `addPartialTrackUrl($mediaPackage, $flavor, $startTime = 0, $url)`
-Add a partial media track to a given media package using an URL. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addPartialTrackURL-9)
+Add a partial media track to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addPartialTrackURL-9)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
 * `$startTime` (int) The start time in milliseconds.
@@ -159,7 +159,7 @@ Add a partial media track to a given media package using an URL. [More Detail](h
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ## `addTrack($mediaPackage, $flavor, $file, $tags = '')`
-Add a media track to a given media package using an input stream. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addTrackInputStream-10)
+Add a media track to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addTrackInputStream-10)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
 * `$file` (object) The media track file.
@@ -168,7 +168,7 @@ Add a media track to a given media package using an input stream. [More Detail](
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ## `addTrackUrl($mediaPackage, $flavor, $url, $tags = '')`
-Add a media track to a given media package using an URL. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#addTrackURL-11)
+Add a media track to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addTrackURL-11)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
 * `$url` (string) The location of the media.
@@ -177,7 +177,7 @@ Add a media track to a given media package using an URL. [More Detail](https://m
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 ## `ingest($mediaPackage, $workflowDefinitionId = '', $workflowInstanceId = '')`
-Ingest the completed media package into the system. **NOTE**: In addition to the documented form parameters, workflow parameters are accepted as well. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#ingest-16)
+Ingest the completed media package into the system. **NOTE**: In addition to the documented form parameters, workflow parameters are accepted as well. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#ingest-16)
 * `$mediaPackage` (string) The media package.
 * `$workflowDefinitionId` (string) (optional) Workflow definition id.
 * `$workflowInstanceId` (string) (optional) The workflow instance ID to associate this ingest with scheduled events..
@@ -185,7 +185,7 @@ Ingest the completed media package into the system. **NOTE**: In addition to the
 * Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
 
 ## `schedule($mediaPackage, $workflowDefinitionId = '')`
-Schedule an event based on the given media package. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/ingest#schedule-18)
+Schedule an event based on the given media package. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#schedule-18)
 * `$mediaPackage` (string) The media package.
 * `$workflowDefinitionId` (string) (optional) Workflow definition id.
 
