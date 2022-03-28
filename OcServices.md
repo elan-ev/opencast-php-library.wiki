@@ -23,7 +23,7 @@ $ocServices = new OcServices($ocRestClient);
 Consumable functions are liested below:
 
 ## `getServiceJSON($serviceType, $host = '', $format = '')`
-Returns a service registraton or list of available service registrations as object (JSON) by default or XML (text) on demand. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/services#servicesasjson-18)
+Returns a service registraton or list of available service registrations as object (JSON) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/services#servicesasjson-18)
 * `$serviceType` (string) The service type identifier.
 * `$host` (string) (optional) The host, including the http(s) protocol.
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
