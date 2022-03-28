@@ -68,7 +68,7 @@ Returns a series' metadata of all types or returns a series' metadata collection
 * Returns an array: `['code' => 200, 'body' => '{The series' metadata}']`
 
 ## `updateAllMetadata($seriesId, $metadata)` 
-Update all series metadata. [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/api/series#updateallseriesmetadata-4)
+Update all series metadata. [More Detail](https://develop.opencast.org/docs.html?path=/api/series#updateallseriesmetadata-4)
 * `$seriesId` (string) the series identifier
 * `$metadata` (string|array) Series metadata
 
