@@ -23,21 +23,21 @@ $ocCaptureAdmin = new OcCaptureAdmin($ocRestClient);
 Consumable functions are listed below:
 
 ## `getAgentState($name, $format = '')` 
-Returns the state of a given capture agent. (JSON by default | XML on demand) [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/capture-admin#getAgent-1)
+Returns the state of a given capture agent. (JSON by default | XML on demand) [More Detail](https://develop.opencast.org/docs.html?path=/capture-admin#getAgent-1)
 * `$name` (string) Name of the capture agent
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
 
 * Returns an array: `['code' => 200, 'body' => ' {agentState}]`
 
 ## `getAgentCapabilities($name, $format = '')` 
-Returns the capabilities of a given capture agent. (JSON by default | XML on demand) [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/capture-admin#getAgentCapabilities-2)
+Returns the capabilities of a given capture agent. (JSON by default | XML on demand) [More Detail](https://develop.opencast.org/docs.html?path=/capture-admin#getAgentCapabilities-2)
 * `$name` (string) Name of the capture agent
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
 
 * Returns an array: `['code' => 200, 'body' => ' {An XML (text) or JSON (Object) representation of the agent capabilities }]`
 
 ## `getAgentConfiguration($name, $format = '')` 
-Returns the capabilities of a given capture agent. (JSON by default | XML on demand) [More Detail](https://moodle-opencast.opencast-niedersachsen.de/docs.html?path=/capture-admin#getAgentConfiguration-3)
+Returns the capabilities of a given capture agent. (JSON by default | XML on demand) [More Detail](https://develop.opencast.org/docs.html?path=/capture-admin#getAgentConfiguration-3)
 * `$name` (string) Name of the capture agent
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
 
