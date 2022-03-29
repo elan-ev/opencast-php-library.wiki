@@ -17,7 +17,7 @@ $ocWorkflowsApi = $opencastApi->workflowsApi;
 2. Direct instantiation:
 ```php
 use OpencastApi\Rest\OcRestClient;
-use OpencastApi\Rest\OcSeriesApi;
+use OpencastApi\Rest\OcWorkflowsApi;
 $ocRestClient = new OcRestClient($config);
 $ocWorkflowsApi = new OcWorkflowsApi($ocRestClient);
 ...
