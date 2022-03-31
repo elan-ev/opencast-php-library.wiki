@@ -95,7 +95,7 @@ Returns a series' access policy. [More Detail](https://docs.opencast.org/develop
 
 * Returns an array: `['code' => 200, 'body' => '{The series' access policy}']`
 
-### `updateAcl($seriesId, $acls, $override = false)` 
+## `updateAcl($seriesId, $acls, $override = false)` 
 Updates a series' access policy. Note that the existing access policy of the series will be overwritten [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#put-apiseriesseries_idacl)
 * `$seriesId` (string) the series identifier
 * `$acls` (string|array) Access policy to be applied
