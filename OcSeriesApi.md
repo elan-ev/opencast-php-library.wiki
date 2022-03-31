@@ -82,7 +82,7 @@ Updates a series' metadata of the given type. [More Detail](https://docs.opencas
 
 * Returns an array: `['code' => 200, 'reason' => 'OK'] (The series' metadata have been updated.)`
 
-### `deleteMetadata($seriesId, $type)` 
+## `deleteMetadata($seriesId, $type)` 
 Deletes a series' metadata catalog of the given type. [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#delete-apiseriesseries_idmetadata)
 * `$seriesId` (string) the series identifier
 * `$type` (string) The type of metadata to delete
