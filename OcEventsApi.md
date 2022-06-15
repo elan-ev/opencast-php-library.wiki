@@ -76,7 +76,7 @@ Returns a single event. [More Detail](https://docs.opencast.org/develop/develope
 ```
 * Returns an array: `['code' => 200, 'body' => 'The event (Object)']`
 
-## `create($acls, $metadata, $processing, $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
+## `create($acls, $metadata, $processing, $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null, $progressCallable = null)`
 Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apievents)
 * `$acls` (string|array) A collection of roles with their possible action.
 * `$metadata` (string|array) Event metadata
@@ -85,7 +85,15 @@ Creates an event. [More Detail](https://docs.opencast.org/develop/developer/#api
 * `$presenterFile` (file) (optional) Presenter movie track
 * `$presentationFile` (file) (optional) Presentation movie track
 * `$audioFile` (file) (optional) Audio track
-
+* `$progressCallable` (callable) (optional) Defines a function to invoke when transfer progress is made. The function accepts the following positional arguments:
+```php
+function (
+     $downloadTotal: the total number of bytes expected to be downloaded, zero if unknown,
+     $downloadedBytes: the number of bytes downloaded so far,
+     $uploadTotal: the total number of bytes expected to be uploaded,
+     $uploadedBytes: the number of bytes uploaded so far
+)
+```
 * Returns an array: `['code' => 201, 'body' => '{A new event is created and its identifier is returned}', 'location' => '{the url of new event'}]`
 
 ## `update($eventId, $acls = '', $metadata = '', $processing = '', $scheduling = '', $presenterFile = null, $presentationFile = null, $audioFile = null)`
