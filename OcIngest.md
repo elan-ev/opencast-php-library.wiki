@@ -158,12 +158,21 @@ Add a partial media track to a given media package using an URL. [More Detail](h
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
-## `addTrack($mediaPackage, $flavor, $file, $tags = '')`
+## `addTrack($mediaPackage, $flavor, $file, $tags = '', $progressCallable = null)`
 Add a media track to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addTrackInputStream-10)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
 * `$file` (object) The media track file.
 * `$tags` (string) (optional) The Tags of the media track.
+* `$progressCallable` (callable) (optional) Defines a function to invoke when transfer progress is made. The function accepts the following positional arguments:
+```php
+function (
+     $downloadTotal: the total number of bytes expected to be downloaded, zero if unknown,
+     $downloadedBytes: the number of bytes downloaded so far,
+     $uploadTotal: the total number of bytes expected to be uploaded,
+     $uploadedBytes: the number of bytes uploaded so far
+)
+```
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
