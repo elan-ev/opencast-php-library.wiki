@@ -24,7 +24,7 @@ Consumable functions are liested below:
 
 ## `getServiceJSON($serviceType = '', $host = '', $format = '')`
 Returns a service registraton or list of available service registrations as object (JSON) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/services#servicesasjson-18)
-* `$serviceType` (string) (optional) The service type identifier.
+* `$serviceType` (string) (optional) The service type identifier. (from 1.1.1, this parameter became optional)
 * `$host` (string) (optional) The host, including the http(s) protocol.
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
 
