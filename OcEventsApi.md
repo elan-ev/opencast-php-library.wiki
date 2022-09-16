@@ -138,7 +138,7 @@ Removes all ACLs for the event. Basically it is an `updateAcl` call but with an 
 
 * Returns an array: `['code' => 204, 'reason' => 'NO CONTENT'] (The access control list for the specified event is updated)`
 
-## `addSinlgeAcl($eventId, $action, $role)`
+## `addSingleAcl($eventId, $action, $role)`
 Grants permission to execute action on the specified event to any user with role role. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_idaclaction)
 * `$eventId` (string) the event identifier.
 * `$action` (string) The action that is allowed to be executed.
