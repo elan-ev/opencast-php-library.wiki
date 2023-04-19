@@ -37,7 +37,7 @@ Returns the list of series. [More Detail](https://docs.opencast.org/develop/deve
 ```
 * Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of series }']`
 
-## `getAll($params = [], $format = '')` 
+## `getAllFullTextSearch($params = [])` 
 Returns the series matching the query parameters as JSON (array). [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#get-apiseriesseriesjson) (From v1.3.0)
 
 * `$params` is an optional array that could contain the following:
