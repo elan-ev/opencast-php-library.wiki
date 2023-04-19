@@ -27,20 +27,22 @@ Create an empty media package. [More Detail](https://develop.opencast.org/docs.h
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
 
-## `addCatalog($mediaPackage, $flavor, $file)`
+## `addCatalog($mediaPackage, $flavor, $file, $tags = '')`
 Add a metadata catalog to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addCatalogInputStream-3)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of media catalog.
-* `$file` (object) The metadata catalog file.
+* `$file` (file stream object) The metadata catalog file.
+* `$tags` (string) (optional) The tags of the attachment (From v1.3.0)
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 
-## `addCatalogUrl($mediaPackage, $flavor, $url)`
+## `addCatalogUrl($mediaPackage, $flavor, $url, $tags = '')`
 Add a metadata catalog to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addCatalogURL-4)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of media catalog.
 * `$url` (string) The location of the catalog.
+* `$tags` (string) (optional) The tags of the attachment (From v1.3.0)
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
@@ -53,19 +55,21 @@ Add a dublincore episode catalog to a given media package. [More Detail](https:/
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
-## `addAttachment($mediaPackage, $flavor, $file)`
+## `addAttachment($mediaPackage, $flavor, $file, $tags = '')`
 Add an attachment to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addAttachmentInputStream-1)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of attachment.
 * `$file` (object) The attachment file.
+* `$tags` (string) (optional) The tags of the attachment (From v1.3.0)
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
-## `addAttachmentUrl($mediaPackage, $flavor, $url)`
+## `addAttachmentUrl($mediaPackage, $flavor, $url, $tags = '')`
 Add an attachment to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addAttachmentURL-2)
 * `$mediaPackage` (string) The media package.
 * `$flavor` (string) The kind of attachment.
 * `$url` (string) The location of the attachment.
+* `$tags` (string) (optional) The tags of the attachment (From v1.3.0)
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
