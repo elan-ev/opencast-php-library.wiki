@@ -161,6 +161,15 @@ Returns the complete set of media tracks. [More Detail](https://docs.opencast.or
 
 * Returns an array: `['code' => 200, 'body' => '{The list of media tracks is returned}']`
 
+## `addTrack($eventId, $flavor, $track, $overwriteExisting = false)`
+Adds the given track to the given flavor in the event. It does not start a workflow. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#post-apieventsevent_idtrack)
+(From v1.3.0)
+* `$eventId` (string) the event identifier.
+* `$flavor` (string) Denotes type and subtype, e.g. 'captions/source+en'
+* `$track` (file stream) The track file
+* `$overwriteExisting` (boolean) If true, all other tracks in the specified flavor are REMOVED (Default: false)
+
+* Returns an array: `['code' => 200, 'reason' => 'NO CONTENT'] (The track was added successfully.)`
 
 ## `getMetadata($eventId, $type = '')`
 Returns the event's metadata (if type is defined of the specified type). [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idmetadata)
