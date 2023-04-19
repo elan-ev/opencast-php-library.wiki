@@ -37,6 +37,35 @@ Returns the list of series. [More Detail](https://docs.opencast.org/develop/deve
 ```
 * Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of series }']`
 
+## `getAll($params = [], $format = '')` 
+Returns the series matching the query parameters as JSON (array). [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#get-apiseriesseriesjson) (From v1.3.0)
+
+* `$params` is an optional array that could contain the following:
+```php
+[
+    'q' => '{Free text search}',
+    'edit' => '(boolean){Whether this query should return only series that are editable}',
+    'fuzzyMatch' => '(boolean){Whether the seriesId can be used for a partial match. The default is an exact match}',
+    'seriesId' => '{The series identifier}',
+    'seriesTitle' => '{The series title}',
+    'creator' => '{The series creator}',
+    'contributor' => '{The series contributor}',
+    'publisher' => '{The series publisher}',
+    'rightsholder' => '{The series rights holder}',
+    'createdfrom' => '{Filter results by created from (yyyy-MM-dd'T'HH:mm:ss'Z') }',
+    'createdto' => '{Filter results by created to (yyyy-MM-dd'T'HH:mm:ss'Z')) }',
+    'language' => '{The series language}',
+    'license' => '{The series license}',
+    'subject' => '{The series subject}',
+    'abstract' => '{The series abstract}',
+    'description' => '{The series description}',
+    'sort' => '{The sort order. May include any of the following: TITLE, SUBJECT, CREATOR, PUBLISHER, CONTRIBUTOR, ABSTRACT, DESCRIPTION, CREATED, AVAILABLE_FROM, AVAILABLE_TO, LANGUAGE, RIGHTS_HOLDER, SPATIAL, TEMPORAL, IS_PART_OF, REPLACES, TYPE, ACCESS, LICENCE. Add '_DESC' to reverse the sort order (e.g. TITLE_DESC)}',
+    'startPage' => '{The page offset}',
+    'count' => '{Results per page (max 100)}',
+]
+```
+
+* Returns an array: `['code' => 200, 'body' => '{the series search results as JSON (array)}']`
 
 ## `get($seriesId, $withacl = false)` 
 Returns a single series. [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#get-apiseriesseries_id)
