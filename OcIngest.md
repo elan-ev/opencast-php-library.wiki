@@ -143,22 +143,22 @@ Discard a media package. [More Detail](https://develop.opencast.org/docs.html?pa
 
 * Returns an array: `['code' => 200, 'reason' => 'OK']`
 
-## `addPartialTrack($mediaPackage, $flavor, $startTime = 0, $file)`
+## `addPartialTrack($mediaPackage, $flavor, $file, $startTime = 0)`
 Add a partial media track to a given media package using an input stream. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addPartialTrackInputStream-8)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
-* `$startTime` (int) The start time in milliseconds.
 * `$file` (object) The media track file.
+* `$startTime` (int) The start time in milliseconds.
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
 
-## `addPartialTrackUrl($mediaPackage, $flavor, $startTime = 0, $url)`
+## `addPartialTrackUrl($mediaPackage, $flavor, $url,  $startTime = 0)`
 Add a partial media track to a given media package using an URL. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#addPartialTrackURL-9)
 * `$mediaPackage` (string) The XML media package as string.
 * `$flavor` (string) The kind of media track.
-* `$startTime` (int) The start time in milliseconds.
 * `$url` (string) The location of the media.
+* `$startTime` (int) The start time in milliseconds.
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
