@@ -23,7 +23,7 @@ $ocPlaylistsApi = new OcPlaylistsApi($ocRestClient);
 Consumable functions are listed below:
 
 ## `getAll($params = [])` 
-Returns the list of playlists. Playlists that you do not have read access to will not show up. [More Detail](https://docs.opencast.org/develop/developer/#api/series-api/#get-apiseries)
+Returns the list of playlists. Playlists that you do not have read access to will not show up.
 * `$params` is an optional array that could contain the following:
 ```php
 [
