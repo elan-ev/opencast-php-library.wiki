@@ -11,3 +11,4 @@ All classes under this endpoint are named using [class naming convention](https:
 * [OcBaseApi](https://github.com/elan-ev/opencast-php-library/wiki/OcBaseApi)
 * [OcAgentsApi](https://github.com/elan-ev/opencast-php-library/wiki/OcAgentsApi)
 * [OcListProviders](https://github.com/elan-ev/opencast-php-library/wiki/OcListProvidersApi)
+* [OcPlaylistsApi](https://github.com/elan-ev/opencast-php-library/wiki/OcPlaylistsApi)
