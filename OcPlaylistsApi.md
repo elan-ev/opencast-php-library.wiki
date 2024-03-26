@@ -6,7 +6,7 @@ It is accessible under `OpencastApi\Rest` namespace.
 # Version
 This endpoint is available for API Version **1.11.0 or greater**, therefore, it might throw an Exception upon direct class instantiation, or it might not be defined as property in `OpencastApi\OpenCast` class when api version is incompatible!
 
-This endpoint service is added into library since **TODO**
+This endpoint service is added into library since **v1.6**
 
 # How to use
 1. In `OpencastApi\OpenCast` as its property with [OpenCast properties naming convention](https://github.com/elan-ev/opencast-php-library#opencast-class-properties):
