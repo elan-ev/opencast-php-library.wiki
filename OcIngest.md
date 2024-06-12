@@ -189,11 +189,12 @@ Add a media track to a given media package using an URL. [More Detail](https://d
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) augmented media package}']`
 
-## `ingest($mediaPackage, $workflowDefinitionId = '', $workflowInstanceId = '')`
+## `ingest($mediaPackage, $workflowDefinitionId = '', $workflowInstanceId = '', $workflowConfiguration = [])`
 Ingest the completed media package into the system. **NOTE**: In addition to the documented form parameters, workflow parameters are accepted as well. [More Detail](https://develop.opencast.org/docs.html?path=/ingest#ingest-16)
 * `$mediaPackage` (string) The media package.
 * `$workflowDefinitionId` (string) (optional) Workflow definition id.
-* `$workflowInstanceId` (string) (optional) The workflow instance ID to associate this ingest with scheduled events..
+* `$workflowInstanceId` (string) (optional) The workflow instance ID to associate this ingest with scheduled events.
+* `$workflowConfiguration` (array) (optional) Workflow configuration parameters in ['key' => 'value'] format (from v1.7).
 
 * Returns an array: `['code' => 200, 'body' => '{XML (text) media package}']`
 
