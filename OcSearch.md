@@ -56,6 +56,18 @@ Search for episodes matching the query parameters as object (JSON) by default or
 * Returns an array: `['code' => 200, 'body' => '{The search results, formatted as xml or json}']`
 
 ## `getLucene($params = [], $format = '')`
+**NOTE (v1.7.0):** As lucene search is removed in Opencast 16, therefore, this method is also disabled and return code 410.
+If you would like to use this method and you have older Opencast you would need to pass `'features' => ['lucene' => true]` as the configuration to the Opencast instance.
+```php
+$config = [
+      ...
+      'features' => [
+         ...
+         'lucene' => true
+       ]
+];
+```
+
 Search a lucene query as object (JSON) by default or XML (text) on demand. [More Detail](https://develop.opencast.org/docs.html?path=/search#lucene-2)
 * `$params` is an optional array that could contain the following:
 ```php
