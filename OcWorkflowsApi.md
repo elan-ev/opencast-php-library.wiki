@@ -83,6 +83,7 @@ Returns a list of workflow definitions. [More Detail](https://docs.opencast.org/
 [
     'withoperations' => '{(boolean) Whether the workflow operations should be included in the response}',
     'withconfigurationpanel' => '{(boolean) Whether the workflow configuration panel should be included in the response}',
+    'withconfigurationpaneljson' => '{(boolean) Whether the workflow configuration panel in JSON should be included in the response [this is a must for Opencast 17] (v1.9.0)
     'sort' => '{an assiciative array for sorting e.g. ['title' => 'DESC']}',
     'limit' => '{the maximum number of results to return}',
     'offset' => '{the index of the first result to return}',
@@ -91,10 +92,11 @@ Returns a list of workflow definitions. [More Detail](https://docs.opencast.org/
 ```
 * Returns an array: `['code' => 200, 'body' => '{A (potentially empty) list of workflow definitions}']`
 
-## `getDefinition($workflowDefinitionId, $withoperations = false, $withconfigurationpanel = false)` 
+## `getDefinition($workflowDefinitionId, $withoperations = false, $withconfigurationpanel = false, $withconfigurationpaneljson = false)` 
 Returns a single workflow definition. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflow-definitionsworkflow_definition_id)
 * `$workflowDefinitionId` (string) the identifier of the workflow definition.
 * `$withoperations` (boolean) (optional) Whether the workflow operations should be included in the response (Default value=false)
 * `$withconfigurationpanel` (boolean) (optional) Whether the workflow configuration should be included in the response (Default value=false)
+* `$withconfigurationpaneljson` (boolean) Whether the workflow configuration panel in JSON should be included in the response (Default value=false) (v1.9.0)
 
 * Returns an array: `['code' => 200, 'body' => '{ The workflow definition is returned as JSON object}']`
