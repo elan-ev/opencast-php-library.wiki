@@ -168,7 +168,7 @@ Adds the given track to the given flavor in the event. It does not start a workf
 * `$flavor` (string) Denotes type and subtype, e.g. 'captions/source+en'
 * `$track` (file stream) The track file
 * `$overwriteExisting` (boolean) If true, all other tracks in the specified flavor are REMOVED (Default: false)
-* `$tags` (mixed) Comma separated list of tags either as an array or a string for the given track, e.g. archive,publish. If a 'lang:LANG-CODE' tag exists and 'overwriteExisting=true' only tracks with same lang tag and flavor will be replaced. This behavior is used for captions. (Default: null) (Array | String)
+* `$tags` (mixed) Comma separated list of tags either as an array or a string for the given track, e.g. archive,publish. If a 'lang:LANG-CODE' tag exists and 'overwriteExisting=true' only tracks with same lang tag and flavor will be replaced. This behavior is used for captions. (Default: null) (Array | String) (v1.9.0)
 
 * Returns an array: `['code' => 200, 'reason' => 'NO CONTENT'] (The track was added successfully.)`
 
