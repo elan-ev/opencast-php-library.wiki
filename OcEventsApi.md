@@ -32,7 +32,7 @@ Returns the list of events. [More Detail](https://docs.opencast.org/develop/deve
      'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
      'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
      'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.},
-     'includeInternalPublication' => (boolean) {Whether internal publications should be included.},
+     'includeInternalPublication' => (boolean) {Whether internal publications should be included. (v1.9.0)},
      'onlyWithWriteAccess' => (boolean) {Whether only to get the events to which we have write access.},
      'sort' => (array) {an assiciative array for sorting e.g. ['title' => 'DESC']},
      'limit' => (int) {the maximum number of results to return},
@@ -73,7 +73,7 @@ Returns a single event. [More Detail](https://docs.opencast.org/develop/develope
     'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
     'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
     'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.}
-    'includeInternalPublication' => (boolean) {Whether internal publications should be included.}
+    'includeInternalPublication' => (boolean) {Whether internal publications should be included. (v1.9.0)}
 ]
 ```
 * Returns an array: `['code' => 200, 'body' => 'The event (Object)']`
