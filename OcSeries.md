@@ -36,6 +36,7 @@ Returns the access control list for the series with the given identifier as JSON
 * Returns an array: `['code' => 200, 'body' => '{The access control list as JSON (Object) or XML (text)}']`
 
 ## `getTitles()`
+### NOTE: This method has been removed in v1.9.0
 Returns a list of identifier and title of all series. [More Detail](https://develop.opencast.org/docs.html?path=/series#getAll-5)
 
 * _**Deprecated**_ since version v1.3, removed from Opencast Version 12
@@ -76,7 +77,8 @@ Returns a series property value. [More Detail](https://develop.opencast.org/docs
 
 * Returns an array: `['code' => 200, 'body' => '{JSON (object) series property value}']`
 
-## `getAll($params = [], $format = '')` 
+## `getAll($params = [], $format = '')`
+### NOTE: This method has been removed in v1.9.0
 Returns the series matching the query parameters as JSON (array) by default or XLM (text). [More Detail](https://develop.opencast.org/docs.html?path=/series#listSeriesAsJson-12)
 
 * _**Deprecated**_ since version v1.3, removed from Opencast Version 12
