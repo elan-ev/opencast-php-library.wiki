@@ -58,7 +58,8 @@ Get all workflow state mappings JSON (Object). [More Detail](https://develop.ope
 
 * Returns an array: `['code' => 200, 'body' => '{A JSON (object) representation of the workflow state mappings }']`
 
-## `getStatistics($format = '')` 
+## `getStatistics($format = '')`
+### NOTE: This method has been removed in v1.9.0
 Returns the workflow statistics as JSON (Object) by default or XLM (text) [More Detail](https://develop.opencast.org/docs.html?path=/workflow#statisticsasjson-9)
 * `$format` (string) (optional) The output format (json or xml) of the response body. (Default value = 'json')
 
@@ -72,6 +73,7 @@ Get a specific workflow instance as JSON (Object) by default or XLM (text). [Mor
 * Returns an array: `['code' => 200, 'body' => '{A JSON (object) | XML (text) representation of the workflow instance }']`
 
 ## `getInstances($params = [], $format = '')` 
+### NOTE: This method has been removed in v1.9.0
 List all workflow instances matching the query parameters as JSON (Object) by default or XLM (text). [More Detail](https://develop.opencast.org/docs.html?path=/workflow#workflowsasjson-13)
 * `$params` is an optional array that could contain the following:
 ```php
