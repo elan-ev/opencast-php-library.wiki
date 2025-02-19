@@ -25,7 +25,8 @@ $ocWorkflowsApi = new OcWorkflowsApi($ocRestClient);
 # Functions
 Consumable functions are listed below:
 
-## `getAll($params = [])` [removed in (v1.9.0)]
+## `getAll($params = [])` 
+### NOTE: This method has been removed in v1.9.0
 Returns a list of workflow instances. [More Detail](https://docs.opencast.org/develop/developer/#api/workflow-api/#get-apiworkflows)
 * `$params` is an optional array that could contain the following:
 ```php
