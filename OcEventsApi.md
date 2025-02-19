@@ -32,6 +32,7 @@ Returns the list of events. [More Detail](https://docs.opencast.org/develop/deve
      'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
      'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
      'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.},
+     'includeInternalPublication' => (boolean) {Whether internal publications should be included.},
      'onlyWithWriteAccess' => (boolean) {Whether only to get the events to which we have write access.},
      'sort' => (array) {an assiciative array for sorting e.g. ['title' => 'DESC']},
      'limit' => (int) {the maximum number of results to return},
@@ -72,6 +73,7 @@ Returns a single event. [More Detail](https://docs.opencast.org/develop/develope
     'withmetadata' => (boolean) {Whether the metadata catalogs should be included in the response. },
     'withscheduling' => (boolean) {Whether the scheduling information should be included in the response. (version 1.1.0 and higher)},
     'withpublications' => (boolean) {Whether the publication ids and urls should be included in the response.}
+    'includeInternalPublication' => (boolean) {Whether internal publications should be included.}
 ]
 ```
 * Returns an array: `['code' => 200, 'body' => 'The event (Object)']`
@@ -195,10 +197,11 @@ Delete the metadata namespace catalog of the specified event. [More Detail](http
 
 * Returns an array: `['code' => 204, 'reason' => 'No Content'] (The metadata of the given namespace has been delete)`
 
-## `getPublications($eventId, $sign = false)`
+## `getPublications($eventId, $sign = false, $includeInternalPublication = false)`
 Returns an event's list of publications. [More Detail](https://docs.opencast.org/develop/developer/#api/events-api/#get-apieventsevent_idpublications)
 * `$eventId` (string) the event identifier.
 * `$sign` (boolean) (optional) Whether publication urls (version 1.7.0 or higher) and distribution urls should be pre-signed.
+* `$includeInternalPublication` (boolean) (optional) Whether internal publications should be included. (v1.9.0)
 
 * Returns an array: `['code' => 200, 'body' => '{The list of publications}']`
 
